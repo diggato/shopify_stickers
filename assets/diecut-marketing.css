@@ -1,0 +1,264 @@
+/* assets/diecut-marketing.css */
+
+
+:root{
+  --si-ink: #0b0b2b;
+  --si-muted: rgba(11,11,43,.70);
+  --si-line: rgba(11,11,43,.18);
+  --si-accent: #79ffb6;
+  --si-bg-primary: #d9fff0;
+  --si-bg-secondary: #f0fdf6;
+}
+
+.si-container{
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (max-width: 750px){
+  .si-container{ padding: 0 16px; }
+}
+
+.si-section{
+  padding: 72px 0;
+}
+@media (max-width: 750px){
+  .si-section{ padding: 52px 0; }
+}
+
+.si-h2{
+  margin: 0 0 22px;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--si-ink);
+}
+
+.si-lede{
+  margin: -10px 0 24px;
+  color: var(--si-muted);
+  max-width: 70ch;
+}
+
+/* ---------------- FAQ (What are die cut stickers) ---------------- */
+.si-faq{
+  background: var(--si-bg, var(--si-bg-primary));
+}
+.si-faq__grid{
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(18px, 4vw, 56px);
+  align-items: center;
+}
+@media (max-width: 900px){
+  .si-faq__grid{ grid-template-columns: 1fr; }
+}
+
+.si-accs{ border-top: 1px solid var(--si-line); }
+.si-acc{
+  border-bottom: 1px solid var(--si-line);
+  padding: 14px 0;
+}
+.si-acc summary{
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-weight: 800;
+  color: var(--si-ink);
+}
+.si-acc summary::-webkit-details-marker{ display:none; }
+
+.si-acc__chev{
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  transition: transform 180ms ease;
+}
+.si-acc[open] .si-acc__chev{ transform: rotate(180deg); }
+
+.si-acc__content{
+  padding-top: 10px;
+  color: var(--si-muted);
+  line-height: 1.55;
+}
+.si-acc__content p{ margin: 0 0 10px; }
+.si-acc__content p:last-child{ margin-bottom: 0; }
+
+.si-faq__art{
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.si-faq__img{
+  width: min(420px, 100%);
+  height: auto;
+}
+
+.si-callout{
+  position: absolute;
+  font-weight: 800;
+  color: var(--si-ink);
+  max-width: 14ch;
+  line-height: 1.05;
+}
+.si-callout--1{ left: -10px; top: 18%; }
+.si-callout--2{ right: -6px; top: 10%; }
+.si-callout--3{ left: -10px; bottom: 20%; }
+@media (max-width: 900px){
+  .si-callout{ position: static; max-width: none; }
+  .si-faq__art{ gap: 10px; }
+}
+
+/* ---------------- Feature cards ---------------- */
+.si-cards{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 1100px){
+  .si-cards{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 750px){
+  .si-cards{ grid-template-columns: repeat(1, minmax(0,1fr)); }
+}
+.si-card{
+  border: 2px solid var(--si-accent);
+  border-radius: 16px;
+  padding: 18px 16px;
+  background: #fff;
+  text-align: center;
+}
+.si-card__icon{
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 10px;
+  display: grid;
+  place-items: center;
+}
+.si-card__icon img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.si-card__title{
+  margin: 0 0 8px;
+  color: var(--si-ink);
+  font-size: 18px;
+  font-weight: 900;
+}
+.si-card__text{
+  color: var(--si-muted);
+  line-height: 1.55;
+  font-size: 14px;
+}
+.si-card__link{
+  display: inline-block;
+  margin-top: 10px;
+  color: #1b63ff;
+  font-weight: 800;
+  text-decoration: none;
+}
+.si-card__link:hover{ text-decoration: underline; }
+
+/* ---------------- Video section ---------------- */
+.si-video{
+  background: var(--si-bg-video, var(--si-bg-secondary));
+}
+.si-video__frame{
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid var(--si-accent);
+  background: #000;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+.si-video__frame video{
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------------- Reviews section ---------------- */
+.si-reviews{
+  background: var(--si-bg-reviews, #fff);
+}
+.si-rev__summary{
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--si-ink);
+  margin: 0 0 22px;
+}
+.si-rev__avg{
+  font-size: 28px;
+  font-weight: 900;
+}
+.si-stars{ display: inline-flex; gap: 4px; transform: translateY(1px); }
+.si-stars svg{ width: 16px; height: 16px; fill: #ffbf00; }
+
+.si-rev__based{
+  color: var(--si-muted);
+  font-size: 14px;
+}
+
+.si-review{
+  display: grid;
+  grid-template-columns: 200px minmax(0,1fr);
+  gap: 22px;
+  padding: 22px 0;
+  border-top: 1px solid var(--si-line);
+}
+@media (max-width: 850px){
+  .si-review{ grid-template-columns: 1fr; }
+}
+
+.si-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--si-muted);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.si-dot{
+  width: 10px; height: 10px; border-radius: 999px; background: var(--si-accent);
+  box-shadow: 0 0 0 2px rgba(121,255,182,.35);
+}
+
+.si-review__name{ font-weight: 900; color: var(--si-ink); }
+.si-review__loc{ color: var(--si-muted); font-size: 12px; margin-top: 2px; }
+.si-review__title{ font-weight: 900; color: var(--si-ink); margin: 6px 0 8px; }
+.si-review__text{ color: var(--si-muted); line-height: 1.6; }
+
+/* ---------------- Design section ---------------- */
+.si-design{
+  background: var(--si-bg-design, var(--si-bg-primary));
+}
+.si-design__grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 4vw, 56px);
+  align-items: center;
+}
+@media (max-width: 900px){
+  .si-design__grid{ grid-template-columns: 1fr; }
+}
+.si-design__img{
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 2px solid var(--si-accent);
+}
+.si-design__content h2{
+  margin-top: 0;
+}
+.si-design__content p{
+  color: var(--si-muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}

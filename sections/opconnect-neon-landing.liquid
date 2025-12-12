@@ -1,0 +1,195 @@
+{{ 'opconnect-landing.css' | asset_url | stylesheet_tag }}
+
+<section class="opc-landing">
+  <div class="opc-landing__wrap">
+    <aside class="opc-landing__nav">
+      {% assign has_nav = false %}
+      <ul>
+        {% for block in section.blocks %}
+          {% if block.type == 'nav_link' %}
+            {% assign has_nav = true %}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.url }}">{{ block.settings.label }}</a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% comment %}
+      {% unless has_nav %}
+        <div class="opc-landing__nav-empty" style="margin-top:12px; font-size:12px; color:rgba(0,0,0,0.6);">
+          Add “Sidebar link” blocks to show navigation here.
+        </div>
+      {% endunless %}
+       {% endcomment %}
+    </aside>
+
+    <main class="opc-landing__main">
+      {%- comment -%}
+        Hero Section
+        -------------
+        Render a hero banner when either a hero image or heading is provided.
+        The image uses the new CSS classes defined in opconnect-landing.css to
+        fill the container, while the heading is overlaid centrally. If no
+        image is supplied, a blank banner with a neutral background will
+        display the heading.
+      {%- endcomment -%}
+      {% if section.settings.hero_image or section.settings.hero_heading != blank %}
+        <div class="opc-landing__hero">
+          <div class="opc-landing__hero-bg">
+            {% if section.settings.hero_image != blank %}
+              {{ section.settings.hero_image | image_url: width: 2000 | image_tag: class: 'opc-landing__hero-img' }}
+            {% else %}
+              <div class="opc-landing__hero-img" style="background: rgba(0,0,0,0.04);"></div>
+            {% endif %}
+            {% if section.settings.hero_heading != blank %}
+              <div class="opc-landing__hero-content">{{ section.settings.hero_heading }}</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+      {%- comment -%}
+        Group Navigation Buttons
+        ------------------------
+        When enabled via the `show_group_nav` setting, build a row of links
+        pointing to each group defined in this section. This provides a quick
+        way for customers to jump between categories on long pages. Only
+        render the navigation if there are at least two group blocks.
+      {%- endcomment -%}
+      {% if section.settings.show_group_nav %}
+        {% assign group_blocks = section.blocks | where: 'type', 'group' %}
+        {% if group_blocks.size > 1 %}
+          <div class="opc-landing__group-nav">
+            {% for grp in group_blocks %}
+              {% assign anchor = grp.settings.title | handleize %}
+              <a href="#{{ anchor }}" class="opc-landing__group-nav-link">{{ grp.settings.title }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endif %}
+
+      {% assign grid_open = false %}
+      {% assign has_tiles_or_groups = false %}
+
+      {% for block in section.blocks %}
+        {% case block.type %}
+
+          {% when 'group' %}
+            {% assign has_tiles_or_groups = true %}
+
+            {% if grid_open %}
+              </div>
+              {% assign grid_open = false %}
+            {% endif %}
+
+            {% assign group_id = block.settings.title | handleize %}
+            <h2 class="opc-landing__group" id="{{ group_id }}" {{ block.shopify_attributes }}>
+              {{ block.settings.title }}
+            </h2>
+
+            <div class="opc-landing__grid">
+              {% assign grid_open = true %}
+
+          {% when 'tile' %}
+            {% assign has_tiles_or_groups = true %}
+
+            {% unless grid_open %}
+              <div class="opc-landing__grid">
+                {% assign grid_open = true %}
+            {% endunless %}
+
+            <a
+              class="opc-tile"
+              {{ block.shopify_attributes }}
+              href="{{ section.settings.product_url }}?size={{ block.settings.size_key | url_encode }}"
+            >
+              <div class="opc-tile__img">
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 600 | image_tag }}
+                {% else %}
+                  <svg width="110" height="110" viewBox="0 0 110 110" aria-hidden="true">
+                    <rect x="18" y="10" width="60" height="90" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>
+                    <rect x="58" y="60" width="24" height="34" fill="none" stroke="orange" stroke-width="2"/>
+                  </svg>
+                {% endif %}
+              </div>
+              <div class="opc-tile__label">{{ block.settings.label }}</div>
+              <div class="opc-tile__dims">{{ block.settings.dimensions }}</div>
+            </a>
+
+        {% endcase %}
+      {% endfor %}
+
+      {% if grid_open %}
+        </div>
+      {% endif %}
+
+      {% unless has_tiles_or_groups %}
+        <p style="font-size:14px; color:rgba(0,0,0,0.7);">
+          No groups/tiles yet. Add “Group heading” and “Size tile” blocks in the theme editor.
+        </p>
+      {% endunless %}
+    </main>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OP: Neon stickers landing",
+  "settings": [
+    {
+      "type": "text",
+      "id": "product_url",
+      "label": "Target Shopify product URL (single product)",
+      "default": "/products/neon-stickers"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background image"
+    },
+    {
+      "type": "text",
+      "id": "hero_heading",
+      "label": "Hero heading",
+      "default": "Neon stickers"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_group_nav",
+      "label": "Show group navigation",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Sidebar link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Window stickers" },
+        { "type": "url", "id": "url", "label": "URL" }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Group heading",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "DIN FORMATS" }
+      ]
+    },
+    {
+      "type": "tile",
+      "name": "Size tile",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "A6" },
+        { "type": "text", "id": "dimensions", "label": "Dimensions", "default": "10.5 × 14.8 cm" },
+        { "type": "text", "id": "size_key", "label": "Query param size (ARTICLE_NUMBER)", "default": "PANA610" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "OP: Neon stickers landing" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,412 @@
+/* diecut-configurator.css */
+.si-diecut { padding: 32px 0; }
+
+.si-diecut__wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(280px,420px);
+  gap:clamp(20px,4vw,48px);
+  align-items:start;
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 clamp(16px,3vw,40px);
+}
+@media (max-width: 900px){ .si-diecut__wrap{ grid-template-columns:1fr; } }
+
+.si-title{ margin:0 0 12px; font-size:clamp(34px,4.6vw,56px); line-height:1.06; letter-spacing:-0.02em; }
+.si-desc{ margin:0 0 10px; color:rgba(0,0,0,0.72); max-width:58ch; }
+
+.si-meta{
+  display:flex; flex-wrap:wrap; gap:14px 18px; align-items:center;
+  margin-top:12px; color:rgba(0,0,0,0.72); font-size:14px;
+}
+.si-meta a{ color:#1b63ff; text-decoration:none; }
+.si-meta a:hover{ text-decoration:underline; }
+
+.si-media{ margin-top:18px; border-radius:16px; overflow:hidden; }
+.si-media__img{ display:block; width:100%; height:auto; }
+
+.si-diecut__right{ position:sticky; top:96px; align-self:start; }
+@media (max-width: 900px){ .si-diecut__right{ position:static; } }
+
+/* Config */
+.si-config{ --si-accent:#79ffb6; --si-cta-bg:#a9c8ff; }
+
+/* Step card */
+.si-step{
+  border:2px solid var(--si-accent);
+  border-radius:14px;
+  background:#fff;
+  padding:14px 14px 10px;
+  margin:0 0 14px;
+}
+.si-step[data-disabled]{ opacity:0.55; }
+.si-step[data-disabled] summary{ cursor:not-allowed; }
+
+.si-step summary{ list-style:none; cursor:pointer; }
+.si-step summary::-webkit-details-marker{ display:none; }
+
+.si-step__summary{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+}
+.si-step__title{ font-weight:800; font-size:18px; }
+.si-step__icons{ display:inline-flex; align-items:center; gap:10px; }
+.si-step__check{ width:22px; height:22px; opacity:0; transform:translateY(-1px); }
+.si-step[data-complete] .si-step__check{ opacity:1; }
+.si-step__chev{ width:18px; height:18px; transition:transform 180ms ease; }
+.si-step[open] .si-step__chev{ transform:rotate(180deg); }
+
+.si-step__content{ padding-top:12px; }
+.si-hint{ margin:0 0 12px; font-size:13px; color:rgba(0,0,0,0.68); }
+
+.si-muted{ font-size:13px; color:rgba(0,0,0,0.62); }
+
+.si-optional{
+  font-weight:800;
+  font-size:12px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(0,0,0,0.06);
+  color:rgba(0,0,0,0.65);
+  margin-left:8px;
+}
+
+/* Size bar (opconnect single product mode) */
+.si-opc-sizebar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:baseline;
+  margin:12px 0 16px;
+  font-size:14px;
+  color:rgba(0,0,0,0.72);
+}
+
+/* Inputs */
+.si-size-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 0.9fr;
+  gap:12px;
+  align-items:start;
+}
+@media (max-width: 520px){ .si-size-grid{ grid-template-columns:1fr; } }
+
+.si-field{ display:grid; gap:8px; }
+.si-label{ font-weight:700; font-size:14px; }
+
+.si-input, .si-select, .si-customqty__input{
+  width:100%;
+  border:1px solid rgba(0,0,0,0.22);
+  border-radius:12px;
+  padding:12px 12px;
+  font-size:14px;
+  background:#fff;
+}
+
+.si-help--blank{ visibility:hidden; }
+.si-help{ font-size:12px; color:rgba(0,0,0,0.55); }
+
+.si-row-end{ display:flex; justify-content:flex-end; margin-top:10px; }
+
+.si-link{
+  background:none;
+  border:0;
+  padding:0;
+  color:#1b63ff;
+  font-weight:700;
+  cursor:pointer;
+  text-decoration:none;
+}
+.si-link:hover{ text-decoration:underline; }
+
+.si-error{ margin:10px 0 0; color:#b00020; font-size:13px; }
+
+/* Quantity (default/shared) */
+.si-qty{ display:grid; gap:10px; }
+
+.si-qtyrow{
+  width:100%;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  text-align:left;
+  border:1px solid rgba(0,0,0,0.22);
+  background:#fff;
+  border-radius:12px;
+  padding:12px 14px;
+  cursor:pointer;
+}
+.si-qtyrow.is-selected{ border-color:#0b0b2b; box-shadow:0 0 0 1px #0b0b2b; }
+
+.si-qtyrow__qty{ font-weight:900; font-size:17px; min-width:44px; color:#0b0b2b; }
+.si-qtyrow__unit{ flex:1; font-size:12px; color:rgba(0,0,0,0.62); }
+.si-qtyrow__total{ font-weight:900; color:#0b0b2b; }
+
+.si-customqty{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-top:10px;
+}
+
+/* Buttons */
+.si-outline{
+  border:1px solid #1b63ff;
+  color:#1b63ff;
+  background:#fff;
+  border-radius:12px;
+  padding:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.si-outline.is-selected{ background:rgba(27,99,255,0.10); }
+
+/* Artwork */
+.si-artwork-actions{ margin-bottom:10px; }
+
+.si-file{
+  display:block;
+  margin-top:12px;
+  border:1px dashed rgba(0,0,0,0.30);
+  border-radius:12px;
+  padding:18px;
+  text-align:center;
+  cursor:pointer;
+}
+.si-file input{ display:none; }
+.si-filehelp, .si-filelist{ margin:10px 0 0; font-size:12px; color:rgba(0,0,0,0.62); }
+
+/* CTA */
+.si-atc{
+  width:100%;
+  border:0;
+  border-radius:12px;
+  padding:16px;
+  margin-top:6px;
+  background:var(--si-cta-bg);
+  color:#0b0b2b;
+  font-weight:900;
+  font-size:16px;
+  cursor:pointer;
+}
+.si-atc:disabled{ opacity:0.62; cursor:not-allowed; }
+
+.si-tech{ margin-top:12px; }
+.si-tech > summary{ list-style:none; }
+.si-tech > summary::-webkit-details-marker{ display:none; }
+
+.si-json{
+  margin:10px 0 0;
+  padding:12px;
+  border-radius:12px;
+  background:#0b0b2b;
+  color:#e9e9ff;
+  font-size:12px;
+  line-height:1.4;
+  overflow:auto;
+  max-height:240px;
+}
+
+/* op.connect option UI */
+.si-opc-groups{ display:grid; gap:14px; }
+.si-opc-group{
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  padding:12px;
+  background:#fff;
+}
+.si-opc-group__head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px;
+  margin-bottom:10px;
+}
+.si-opc-group__label{ font-weight:600; font-size:14px; }
+.si-opc-group__picked{ font-size:12px; color:#6b7280; }
+
+.si-opc-choices{ display:flex; flex-wrap:wrap; gap:8px; }
+.si-opc-choice{
+  appearance:none;
+  border:1px solid #d1d5db;
+  background:#fff;
+  border-radius:999px;
+  padding:8px 10px;
+  font-size:13px;
+  cursor:pointer;
+}
+.si-opc-choice.is-selected{
+  border-color:#111827;
+  box-shadow:0 0 0 2px rgba(17,24,39,0.08);
+}
+.si-opc-select{
+  width:100%;
+  border:1px solid #d1d5db;
+  border-radius:10px;
+  padding:10px;
+  background:#fff;
+}
+
+.si-errorbox{
+  border:1px solid #fecaca;
+  background:#fff1f2;
+  color:#9f1239;
+  padding:10px 12px;
+  border-radius:10px;
+}
+
+/* ------------------------------------------------------------------ */
+/* StickerIt UI overrides (match your screenshots)                     */
+/* ------------------------------------------------------------------ */
+
+/* StickerIt header icons in step summary: hide the check, keep chevron */
+.si-config[data-provider="stickerit"] .si-step__check{ display:none; }
+.si-config[data-provider="stickerit"] .si-step__icons{ gap:0; }
+
+/* Size confirm should look like a link */
+.si-confirm{
+  background:none;
+  border:0;
+  padding:0;
+  color:#1b63ff;
+  font-weight:700;
+  cursor:pointer;
+}
+.si-confirm:hover{ text-decoration:underline; }
+
+/* Materials list */
+.si-materials{ display:grid; gap:10px; }
+
+.si-material{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-align:left;
+  border:1px solid rgba(0,0,0,0.22);
+  background:#fff;
+  border-radius:12px;
+  padding:12px 12px;
+  cursor:pointer;
+}
+.si-material.is-selected{
+  border-color:#0b0b2b;
+  box-shadow:0 0 0 1px #0b0b2b;
+}
+
+.si-material__thumb{
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  flex:none;
+  border:1px solid rgba(0,0,0,0.14);
+  background:#fff;
+}
+
+/* Swatch “pictures” (CSS-rendered) */
+.si-material__thumb[data-mat="vinyl-white"]{
+  background:
+    radial-gradient(circle at 30% 30%, #ffffff 0%, #f3f4f6 65%, #e5e7eb 100%);
+}
+.si-material__thumb[data-mat="vinyl-clear"]{
+  background-color:#ffffff;
+  background-image:
+    linear-gradient(45deg, rgba(0,0,0,0.10) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(0,0,0,0.10) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.10) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.10) 75%);
+  background-size:10px 10px;
+  background-position:0 0, 0 5px, 5px -5px, -5px 0px;
+}
+.si-material__thumb[data-mat="vinyl-holographic"]{
+  background:
+    conic-gradient(from 180deg, #ff3cac, #784ba0, #2b86c5, #00dbde, #fc00ff, #ff3cac);
+}
+.si-material__thumb[data-mat="vinyl-glitter"]{
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,0.9) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 40% 80%, rgba(255,255,255,0.9) 0 1.8px, transparent 3px),
+    linear-gradient(135deg, #7c3aed, #06b6d4, #f97316);
+  background-size:auto, auto, auto, cover;
+}
+.si-material__thumb[data-mat="vinyl-mirror-silver"]{
+  background:
+    linear-gradient(135deg, #f8fafc, #e5e7eb, #9ca3af, #f3f4f6);
+}
+.si-material__thumb[data-mat="vinyl-mirror-gold"]{
+  background:
+    linear-gradient(135deg, #fff3c4, #facc15, #b45309, #fde68a);
+}
+
+.si-material__content{ flex:1; display:grid; gap:4px; }
+.si-material__top{ display:flex; gap:10px; align-items:center; justify-content:space-between; }
+.si-material__title{ font-weight:800; color:#0b0b2b; }
+.si-material__desc{ font-size:12px; color:rgba(0,0,0,0.62); }
+
+.si-badge{
+  font-size:11px;
+  font-weight:800;
+  padding:3px 10px;
+  border-radius:999px;
+  background:#fbbf24;
+  color:#0b0b2b;
+  white-space:nowrap;
+}
+
+/* Tile grids (shape + format) */
+.si-tilegrid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:10px;
+}
+@media (max-width: 420px){
+  .si-tilegrid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+
+.si-tilecard{
+  width:100%;
+  border:1px solid rgba(0,0,0,0.22);
+  background:#fff;
+  border-radius:12px;
+  padding:10px;
+  cursor:pointer;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:110px;
+}
+.si-tilecard.is-selected{
+  border-color:#0b0b2b;
+  box-shadow:0 0 0 1px #0b0b2b;
+}
+
+.si-tilecard__label{
+  font-weight:800;
+  font-size:13px;
+  color:#0b0b2b;
+}
+.si-tilecard__icon{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#0b0b2b;
+}
+.si-tilecard__icon svg{
+  width:56px;
+  height:56px;
+  display:block;
+}
+
+/* StickerIt quantity row layout (qty | each | total) */
+.si-config[data-provider="stickerit"] .si-qtyrow{
+  align-items:center;
+}
+.si-config[data-provider="stickerit"] .si-qtyrow__each{
+  flex:1;
+  text-align:center;
+  font-size:12px;
+  color:rgba(0,0,0,0.62);
+}

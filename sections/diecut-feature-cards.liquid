@@ -1,0 +1,123 @@
+{{ 'diecut-marketing.css' | asset_url | stylesheet_tag }}
+
+<section class="si-section" style="--si-accent: {{ section.settings.accent }};">
+  <div class="si-container">
+    <h2 class="si-h2">{{ section.settings.heading }}</h2>
+    {% if section.settings.subheading != blank %}
+      <p class="si-lede">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="si-cards">
+      {% for block in section.blocks %}
+        {% if block.type == 'card' %}
+          <div class="si-card" {{ block.shopify_attributes }}>
+            <div class="si-card__icon">
+              {% if block.settings.icon != blank %}
+                {{ block.settings.icon | image_url: width: 160 | image_tag: loading: 'lazy' }}
+              {% endif %}
+            </div>
+
+            <h3 class="si-card__title">{{ block.settings.title }}</h3>
+            <div class="si-card__text">{{ block.settings.text }}</div>
+
+            {% if block.settings.link_label != blank and block.settings.link_url != blank %}
+              <a class="si-card__link" href="{{ block.settings.link_url }}">{{ block.settings.link_label }}</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Diecut features",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How we ensure you get perfect stickers"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Card border",
+      "default": "#79ffb6"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Feature card",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Icon" },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "We guarantee"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>If you aren’t satisfied with your stickers, we’ll make them right with a reprint or refund*</p>"
+        },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link_url", "label": "Link URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Diecut features",
+      "category": "Custom",
+      "blocks": [
+        {
+          "type": "card",
+          "settings": {
+            "title": "We guarantee",
+            "text": "<p>If you aren’t satisfied with your stickers, we’ll make them right with a reprint or refund*</p>"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Free proofs",
+            "text": "<p>We send proofs <strong>before printing</strong> so you know your design will print exactly as you want.</p>"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Free shipping",
+            "text": "<p>Our custom stickers ship fast, in only 4 days after you approve your design proof.</p>",
+            "link_label": "Delivery estimate"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Helpful people",
+            "text": "<p>Experienced print experts, designers and lots of helpful people are keen to give you advice.</p>"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Stunning quality",
+            "text": "<p>Our HP Indigo, the Rolls Royce of digital printers, and our laser cutter gives incredible quality &amp; speed.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

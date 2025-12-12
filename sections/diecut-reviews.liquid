@@ -1,0 +1,72 @@
+{{ 'diecut-marketing.css' | asset_url | stylesheet_tag }}
+
+<section class="si-section si-reviews" style="--si-bg-reviews: {{ section.settings.bg }};">
+  <div class="si-container">
+    {% if section.settings.heading != blank %}
+      <h2 class="si-h2">{{ section.settings.heading }}</h2>
+    {% endif %}
+    <div class="si-rev__summary">
+      <span class="si-rev__avg">{{ section.settings.rating }}</span>
+      <div class="si-stars">
+        {% for i in (1..5) %}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03 5.46-4.73-7.19-.62L12 2 9.19 8.62l-7.19 .62 5.46 4.73L5.82 21z" /></svg>
+        {% endfor %}
+      </div>
+      <span class="si-rev__based">Based on {{ section.settings.total_reviews }} reviews</span>
+    </div>
+
+    {% for block in section.blocks %}
+      {% if block.type == 'review' %}
+        <div class="si-review" {{ block.shopify_attributes }}>
+          <div>
+            <div class="si-badge">
+              <span class="si-dot"></span><span>Verified Customer</span>
+            </div>
+            <div class="si-review__name">{{ block.settings.name }}</div>
+            <div class="si-review__loc">{{ block.settings.location }}</div>
+          </div>
+          <div>
+            {% assign rating = block.settings.stars | default: 5 | plus: 0 %}
+            <div class="si-stars">
+              {% for i in (1..5) %}
+                {% if i <= rating %}
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#ffbf00;"><path d="M12 17.27L18.18 21l-1.64-7.03 5.46-4.73-7.19-.62L12 2 9.19 8.62l-7.19 .62 5.46 4.73L5.82 21z" /></svg>
+                {% else %}
+                  <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:rgba(255,191,0,0.3);"><path d="M12 17.27L18.18 21l-1.64-7.03 5.46-4.73-7.19-.62L12 2 9.19 8.62l-7.19 .62 5.46 4.73L5.82 21z" /></svg>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <div class="si-review__title">{{ block.settings.title }}</div>
+            <div class="si-review__text">{{ block.settings.text }}</div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Diecut reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our customers love die cut stickers" },
+    { "type": "text", "id": "rating", "label": "Average rating", "default": "4.8/5" },
+    { "type": "text", "id": "total_reviews", "label": "Total reviews", "default": "500+" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "John D" },
+        { "type": "text", "id": "location", "label": "Location", "default": "Austin, US" },
+        { "type": "number", "id": "stars", "label": "Stars", "default": 5 },
+        { "type": "text", "id": "title", "label": "Title", "default": "Absolutely perfect" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "The stickers are exactly what we wanted. Excellent quality and fast shipping!" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Diecut reviews", "category": "Testimonials" } ]
+}
+{% endschema %}

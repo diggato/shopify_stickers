@@ -1,0 +1,53 @@
+<section class="si-section si-video">
+  <div class="si-container">
+    <h2 class="si-h2">{{ section.settings.heading }}</h2>
+
+    <div class="si-video__frame">
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        {% if section.settings.poster_image != blank %}
+          poster="{{ section.settings.poster_image | image_url: width: 1200 }}"
+        {% endif %}
+        style="width:100%;height:auto;display:block;"
+      >
+        <source src="{{ section.settings.video_asset_name | asset_url }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Test video (asset)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Learn about die cut stickers & how to order"
+    },
+    {
+      "type": "text",
+      "id": "video_asset_name",
+      "label": "Video file name in Assets",
+      "default": "diecut_video_h264.mp4",
+      "info": "Exactly the file name under Assets (e.g. diecut_video.mp4)."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "Poster image (optional)",
+      "info": "Shown as thumbnail before the video plays."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Test video (asset)",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

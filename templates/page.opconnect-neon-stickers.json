@@ -1,0 +1,169 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "opconnect-neon-landing",
+      "blocks": {
+        "group_ecawhH": {
+          "type": "group",
+          "settings": {
+            "title": "DIN-formaten"
+          }
+        },
+        "tile_QWakck": {
+          "type": "tile",
+          "settings": {
+            "label": "A8",
+            "dimensions": "5.2 × 7.4 cm",
+            "size_key": "PANA810",
+            "image": "shopify://shop_images/A8_tile.png"
+          }
+        },
+        "tile_BRxrDc": {
+          "type": "tile",
+          "settings": {
+            "label": "A7",
+            "dimensions": "7.4 × 10.5 cm",
+            "size_key": "PANA710",
+            "image": "shopify://shop_images/A7_tile.png"
+          }
+        },
+        "tile_wLNxFJ": {
+          "type": "tile",
+          "settings": {
+            "label": "A6",
+            "dimensions": "10.5 × 14.8 cm",
+            "size_key": "PANA610",
+            "image": "shopify://shop_images/A6_tile.png"
+          }
+        },
+        "tile_KpeBGH": {
+          "type": "tile",
+          "settings": {
+            "label": "A5",
+            "dimensions": "14.8 × 21.0 cm",
+            "size_key": "PANA510",
+            "image": "shopify://shop_images/A5_tile.png"
+          }
+        },
+        "tile_nGxqXU": {
+          "type": "tile",
+          "settings": {
+            "label": "A4",
+            "dimensions": "21.0 × 29.7 cm",
+            "size_key": "PANA410",
+            "image": "shopify://shop_images/A4_tile.png"
+          }
+        },
+        "tile_dPgMEj": {
+          "type": "tile",
+          "settings": {
+            "label": "A3",
+            "dimensions": "29.7 × 42.0 cm",
+            "size_key": "PANA310",
+            "image": "shopify://shop_images/A3_tile_1.png"
+          }
+        },
+        "tile_4R3jJc": {
+          "type": "tile",
+          "settings": {
+            "label": "DL",
+            "dimensions": "10.5 × 21.0 cm",
+            "size_key": "PANDL10",
+            "image": "shopify://shop_images/DL_tile.png"
+          }
+        },
+        "group_xJe6V3": {
+          "type": "group",
+          "settings": {
+            "title": "Vierkant"
+          }
+        },
+        "tile_UtXEUT": {
+          "type": "tile",
+          "settings": {
+            "label": "A8-vierkant",
+            "dimensions": "5.2 × 5.2 cm",
+            "size_key": "PANQ810",
+            "image": "shopify://shop_images/A8-square_tile.png"
+          }
+        },
+        "tile_tzL9Xh": {
+          "type": "tile",
+          "settings": {
+            "label": "A7-vierkant",
+            "dimensions": "7.4 × 7.4 cm",
+            "size_key": "PANQ710",
+            "image": "shopify://shop_images/A7-square_tile.png"
+          }
+        },
+        "tile_QKikML": {
+          "type": "tile",
+          "settings": {
+            "label": "A6-vierkant",
+            "dimensions": "10.5 × 10.5 cm",
+            "size_key": "PANQ610",
+            "image": "shopify://shop_images/A6-square_tile.png"
+          }
+        },
+        "group_yn9GKA": {
+          "type": "group",
+          "settings": {
+            "title": "Speciale formaten"
+          }
+        },
+        "tile_epJhQE": {
+          "type": "tile",
+          "settings": {
+            "label": "A6 half",
+            "dimensions": "5.0 × 14.8 cm",
+            "size_key": "PANH610",
+            "image": "shopify://shop_images/A6-half_tile.png"
+          }
+        },
+        "tile_8VYFbw": {
+          "type": "tile",
+          "settings": {
+            "label": "A5 half",
+            "dimensions": "7.2 × 21.0 cm",
+            "size_key": "PANH510",
+            "image": "shopify://shop_images/A5-half_tile.png"
+          }
+        }
+      },
+      "block_order": [
+        "group_ecawhH",
+        "tile_QWakck",
+        "tile_BRxrDc",
+        "tile_wLNxFJ",
+        "tile_KpeBGH",
+        "tile_nGxqXU",
+        "tile_dPgMEj",
+        "tile_4R3jJc",
+        "group_xJe6V3",
+        "tile_UtXEUT",
+        "tile_tzL9Xh",
+        "tile_QKikML",
+        "group_yn9GKA",
+        "tile_epJhQE",
+        "tile_8VYFbw"
+      ],
+      "settings": {
+        "product_url": "/products/neon-stickers",
+        "hero_heading": "Neon stickers",
+        "show_group_nav": true
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

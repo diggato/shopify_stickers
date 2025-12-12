@@ -1,0 +1,677 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main_product_diecut_YNfzwr": {
+      "type": "main-product-diecut",
+      "name": "Diecut product",
+      "settings": {
+        "proxy_base": "https://si-api-proxy.diggato-works.workers.dev",
+        "provider": "opconnect",
+        "provider_code": "",
+        "probo_article_code": "",
+        "ship_to_country": "NL",
+        "currency_symbol": "£",
+        "demo_mode": true,
+        "quantities": "10,25,50,100,250,500",
+        "opconnect_landing_url": "/pages/neon-stickers",
+        "opconnect_size_map": "{\n  \"landingUrl\": \"/pages/neon-stickers\",\n  \"parentToken\": \"NEO\",\n  \"delimiter\": \"...\",\n  \"defaultSize\": \"PANA610\",\n  \"sizes\": {\n    \"PANA810\": {\n      \"label\": \"A8\",\n      \"dimensions\": \"5.2 × 7.4 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a8\"\n    },\n    \"PANA710\": {\n      \"label\": \"A7\",\n      \"dimensions\": \"7.4 × 10.5 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a7\"\n    },\n    \"PANA610\": {\n      \"label\": \"A6\",\n      \"dimensions\": \"10.5 × 14.8 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a6\"\n    },\n    \"PANA510\": {\n      \"label\": \"A5\",\n      \"dimensions\": \"14.8 × 21.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a5\"\n    },\n    \"PANA410\": {\n      \"label\": \"A4\",\n      \"dimensions\": \"21.0 × 29.7 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a4\"\n    },\n    \"PANA310\": {\n      \"label\": \"A3\",\n      \"dimensions\": \"29.7 × 42.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a3\"\n    },\n    \"PANDL10\": {\n      \"label\": \"DL\",\n      \"dimensions\": \"10.5 × 21.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-dl\"\n    },\n    \"PANQ810\": {\n      \"label\": \"A8-vierkant\",\n      \"dimensions\": \"5.2 × 5.2 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a8-vierkant\"\n    },\n    \"PANQ710\": {\n      \"label\": \"A7-vierkant\",\n      \"dimensions\": \"7.4 × 7.4 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a7-vierkant\"\n    },\n    \"PANQ610\": {\n      \"label\": \"A6-vierkant\",\n      \"dimensions\": \"10.5 × 10.5 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a6-vierkant\"\n    },\n    \"PANQ510\": {\n      \"label\": \"A5-vierkant\",\n      \"dimensions\": \"14.8 × 14.8 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a5-vierkant\"\n    },\n    \"PANQ410\": {\n      \"label\": \"A4-vierkant\",\n      \"dimensions\": \"21.0 × 21.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a4-vierkant\"\n    },\n    \"PANQ310\": {\n      \"label\": \"A3-vierkant\",\n      \"dimensions\": \"29.7 × 29.7 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a3-vierkant\"\n    },\n    \"PANCD10\": {\n      \"label\": \"CD-formaat\",\n      \"dimensions\": \"12.0 × 12.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-cd-formaat\"\n    },\n    \"PANH610\": {\n      \"label\": \"A6 half\",\n      \"dimensions\": \"5.0 × 14.8 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a6-half\"\n    },\n    \"PANH510\": {\n      \"label\": \"A5 half\",\n      \"dimensions\": \"7.2 × 21.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a5-half\"\n    },\n    \"PANH410\": {\n      \"label\": \"A4 half\",\n      \"dimensions\": \"10.3 × 29.7 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-a4-half\"\n    },\n    \"PANMX10\": {\n      \"label\": \"Maxi-formaat\",\n      \"dimensions\": \"12.5 × 23.5 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-maxi-formaat\"\n    },\n    \"PAND410\": {\n      \"label\": \"1/3 A4\",\n      \"dimensions\": \"9.9 × 21.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-1-3-a4\"\n    },\n    \"PAND310\": {\n      \"label\": \"1/3 A3\",\n      \"dimensions\": \"14.0 × 29.7 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-1-3-a3\"\n    },\n    \"PANAR10\": {\n      \"label\": \"21×28 cm\",\n      \"dimensions\": \"21.0 × 28.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-art-size\"\n    },\n    \"PANV810\": {\n      \"label\": \"55×85 mm\",\n      \"dimensions\": \"5.5 × 8.5 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-55x85\"\n    },\n    \"PANV910\": {\n      \"label\": \"50×90 mm\",\n      \"dimensions\": \"5.0 × 9.0 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-50x90\"\n    },\n    \"PANDV10\": {\n      \"label\": \"DVD cover\",\n      \"dimensions\": \"18.4 × 27.3 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-dvd-cover\"\n    },\n    \"PANOS10\": {\n      \"label\": \"Ordnerrug smal\",\n      \"dimensions\": \"4.2 × 19.6 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-ordnerrug-smal\"\n    },\n    \"PANOB10\": {\n      \"label\": \"Ordnerrug breed\",\n      \"dimensions\": \"6.5 × 19.6 cm\",\n      \"deepLinkBase\": \"https://www.onlineprinters.nl/p/neon-stickers-ordnerrug-breed\"\n    }\n  }\n}"
+      }
+    },
+    "diecut_faq_Tc8UAV": {
+      "type": "diecut-faq",
+      "blocks": {
+        "item_zYxHU7": {
+          "type": "item",
+          "settings": {
+            "title": "Durable and perfect for outdoor use",
+            "content": "<p>Die cut vinyl stickers hold up against water, sunlight, and everyday use.</p><p>All vinyl based materials are laminated and come with an adhesive suitable for outdoor use. They can last for up to a year outdoors.</p>",
+            "open_by_default": false
+          }
+        },
+        "item_FmDUwQ": {
+          "type": "item",
+          "settings": {
+            "title": "Choose from a range of materials",
+            "content": "<p>We offer 6 premium vinyl materials, including white, clear, holographic, and specialty effects. Each gives a different effect.</p><p>To change the material, make your selection above in the pricing calculator.</p>",
+            "open_by_default": false
+          }
+        },
+        "item_V7eFj6": {
+          "type": "item",
+          "settings": {
+            "title": "Get any sticker size & shape",
+            "content": "<p>Custom die cut stickers are digitally cut in any shape around your design.</p><p>You can choose any size from 2cm to 70cm wide by up to 500cm long for your stickers.</p>",
+            "open_by_default": false
+          }
+        },
+        "item_UiNaxF": {
+          "type": "item",
+          "settings": {
+            "title": "Sticks to most surfaces",
+            "content": "<p>Die cut stickers come backed by a medium-strength adhesive, so that your stickers will stick to most surfaces.</p><p>Die cut stickers will also not leave much glue residue behind when peeling away.</p>",
+            "open_by_default": false
+          }
+        },
+        "item_D7Unn4": {
+          "type": "item",
+          "settings": {
+            "title": "Glossy finish",
+            "content": "<p>All die-cut stickers come with a glossy finish suitable for outdoor use. This is a clear gloss over-laminate that protects the printed layer.</p>",
+            "open_by_default": false
+          }
+        }
+      },
+      "block_order": [
+        "item_zYxHU7",
+        "item_FmDUwQ",
+        "item_V7eFj6",
+        "item_UiNaxF",
+        "item_D7Unn4"
+      ],
+      "name": "Diecut FAQ",
+      "settings": {
+        "heading": "What are die cut stickers?",
+        "bg": "#d9fff4",
+        "image": "shopify://shop_images/die-cut-1-Photoroom.png",
+        "callout_1": "",
+        "callout_2": "",
+        "callout_3": ""
+      }
+    },
+    "diecut_feature_cards_rJCV3W": {
+      "type": "diecut-feature-cards",
+      "blocks": {
+        "card_9U3D8T": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/proofs.png",
+            "title": "We guarantee",
+            "text": "<p>If you aren’t satisfied with your stickers, we’ll make them right with a reprint or refund*</p>",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "card_adbYfy": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/guarantee.png",
+            "title": "Free proofs",
+            "text": "<p>We send proofs <strong>before printing</strong> so you know your design will print exactly as you want.</p>",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "card_FbTdAc": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/shipping.png",
+            "title": "Free shipping",
+            "text": "<p>Our custom stickers ship fast, in only 4 days after you approve your design proof.</p>",
+            "link_label": "Delivery estimate",
+            "link_url": ""
+          }
+        },
+        "card_M7dJ8L": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/helpful.png",
+            "title": "Helpful people",
+            "text": "<p>Experienced print experts, designers and lots of helpful people are keen to give you advice.</p>",
+            "link_label": "",
+            "link_url": ""
+          }
+        },
+        "card_azWcHz": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/design.png",
+            "title": "Stunning quality",
+            "text": "<p>Our HP Indigo, the Rolls Royce of digital printers, and our laser cutter gives incredible quality & speed.</p>",
+            "link_label": "",
+            "link_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_9U3D8T",
+        "card_adbYfy",
+        "card_FbTdAc",
+        "card_M7dJ8L",
+        "card_azWcHz"
+      ],
+      "name": "Diecut features",
+      "settings": {
+        "heading": "How we ensure you get perfect stickers",
+        "subheading": "",
+        "accent": "#79ffb6"
+      }
+    },
+    "section_6jDKrC": {
+      "type": "section",
+      "blocks": {
+        "video_XCbHMt": {
+          "type": "video",
+          "name": "t:names.video",
+          "settings": {
+            "source": "uploaded",
+            "video": "shopify://files/videos/diecut_video_h264.mp4",
+            "video_url": "",
+            "video_autoplay": false,
+            "video_loop": true,
+            "alt": "",
+            "custom_width": 100,
+            "custom_width_mobile": 100,
+            "aspect_ratio": "16/9",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "group_kx4C37": {
+          "type": "group",
+          "name": "t:names.caption",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "text_4NbU6g": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>Take a look behind the scenes of our latest product launch.</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "button_UjtwAe": {
+              "type": "button",
+              "name": "t:names.button",
+              "settings": {
+                "label": "Discover the collection",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_4NbU6g",
+            "button_UjtwAe"
+          ]
+        }
+      },
+      "block_order": [
+        "video_XCbHMt",
+        "group_kx4C37"
+      ],
+      "name": "t:names.video_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
+    },
+    "diecut_reviews_iTaqV4": {
+      "type": "diecut-reviews",
+      "blocks": {
+        "review_zyJnar": {
+          "type": "review",
+          "settings": {
+            "name": "John D",
+            "location": "Austin, US",
+            "stars": 5,
+            "title": "Absolutely perfect",
+            "text": "The stickers are exactly what we wanted. Excellent quality and fast shipping!"
+          }
+        },
+        "review_JynWgp": {
+          "type": "review",
+          "settings": {
+            "name": "Will C",
+            "location": "New York, US",
+            "stars": 5,
+            "title": "Amazing",
+            "text": "The stickers are exactly what we wanted. Excellent quality and fast shipping!"
+          }
+        }
+      },
+      "block_order": [
+        "review_zyJnar",
+        "review_JynWgp"
+      ],
+      "name": "Diecut reviews",
+      "settings": {
+        "heading": "Product reviews",
+        "rating": "4.8/5",
+        "total_reviews": "500+",
+        "bg": "#ffffff"
+      }
+    },
+    "diecut_design_NNFgdT": {
+      "type": "diecut-design",
+      "name": "Diecut design",
+      "settings": {
+        "bg": "#d9fff0",
+        "heading_1": "Make your design awesome with die cut stickers",
+        "text_1": "There's nothing standard about your artwork, so why settle for standard stickers? Die cut stickers give you the freedom to show off your design exactly as it is, no blank edges, just a clean cut that follows every curve.",
+        "heading_2": "What are die cut stickers?",
+        "text_2": "Die cut stickers are individually cut stickers where both the vinyl and the backing are trimmed to the exact shape of your artwork. Each sticker arrives as its own piece, ready to hand out, apply to packaging, or sell.",
+        "heading_3": "Materials for every style and use",
+        "text_3": "\"Die cut\" describes the shape, not the material, so you can choose the look that fits your design or your packaging best. Glossy vinyl, holographic, clear, or specialty finishes – the choice is yours.",
+        "image_name": "ad22ac78-0544-4442-9bab-4fefa46b09f9.png"
+      }
+    },
+    "product_recommendations_qggXJq": {
+      "type": "product-recommendations",
+      "blocks": {
+        "text_cbcgyb": {
+          "type": "text",
+          "name": "t:names.header",
+          "settings": {
+            "text": "<h3>You may also like </h3>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h4",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 8,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_DNizbJ": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_M7MJkb": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_gLWgA6": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_DNizbJ",
+            "product_title_M7MJkb",
+            "price_gLWgA6"
+          ]
+        }
+      },
+      "block_order": [
+        "text_cbcgyb"
+      ],
+      "name": "t:names.product_recommendations",
+      "settings": {
+        "product": "{{ closest.product }}",
+        "recommendation_type": "related",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 4,
+        "columns": 4,
+        "mobile_columns": "2",
+        "columns_gap": 12,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "gap": 28,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "grid",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "none",
+            "slideshow_controls_style": "counter",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "right",
+            "thumbnail_width": 44,
+            "aspect_ratio": "adapt",
+            "constrain_to_viewport": true,
+            "media_fit": "contain",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 28,
+            "sticky_details_desktop": true,
+            "inherit_color_scheme": true,
+            "color_scheme": "scheme-1",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "Header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "divider_VJhene": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "square",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_aEtTtq": {
+              "type": "text",
+              "name": "Product description",
+              "settings": {
+                "text": "{{ closest.product.description }}",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-primary--family)",
+                "font_size": "",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "divider_VJhene",
+            "variant_picker_R3rGDr",
+            "text_aEtTtq"
+          ]
+        }
+      },
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 48,
+        "color_scheme": "",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    }
+  },
+  "order": [
+    "main_product_diecut_YNfzwr",
+    "diecut_faq_Tc8UAV",
+    "diecut_feature_cards_rJCV3W",
+    "section_6jDKrC",
+    "diecut_reviews_iTaqV4",
+    "diecut_design_NNFgdT",
+    "product_recommendations_qggXJq",
+    "main"
+  ]
+}

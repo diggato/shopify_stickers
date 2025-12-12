@@ -1,0 +1,17 @@
+{% comment %}
+  Params:
+  - label, value, step, icon
+{% endcomment %}
+
+<button
+  type="button"
+  class="si-tile"
+  data-si-select
+  data-step-target="{{ step }}"
+  data-value="{{ value }}"
+>
+  <span class="si-tile__label">{{ label }}</span>
+  <span class="si-tile__icon" aria-hidden="true">
+    {% render 'diecut-icons', name: icon %}
+  </span>
+</button>

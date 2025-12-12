@@ -1,0 +1,568 @@
+{{ 'diecut-configurator.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'diecut-configurator.js' | asset_url }}" defer></script>
+
+{% liquid
+  assign provider = section.settings.provider
+  if product.metafields.fulfillment.provider != blank
+    assign provider = product.metafields.fulfillment.provider.value | default: product.metafields.fulfillment.provider | default: section.settings.provider
+  endif
+  assign provider = provider | strip | downcase
+
+  assign provider_code = section.settings.provider_code
+  if product.metafields.fulfillment.provider_code != blank
+    assign provider_code = product.metafields.fulfillment.provider_code.value | default: product.metafields.fulfillment.provider_code | default: section.settings.provider_code
+  endif
+  assign provider_code = provider_code | strip
+
+  assign is_probo = false
+  assign is_opconnect = false
+  if provider == 'probo'
+    assign is_probo = true
+  elsif provider == 'opconnect'
+    assign is_opconnect = true
+  endif
+
+  if is_probo and provider_code == blank
+    assign provider_code = section.settings.probo_article_code | strip
+  endif
+
+  assign qty_list = section.settings.quantities | split: ','
+%}
+
+{% capture si_icon_check %}
+<svg class="si-step__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path fill="currentColor" d="M20.3 6.7a1 1 0 0 1 0 1.4l-10 10a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l4.3 4.3 9.3-9.3a1 1 0 0 1 1.4 0z"/>
+</svg>
+{% endcapture %}
+{% capture si_icon_chev %}
+<svg class="si-step__chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path fill="currentColor" d="M6.7 9.3a1 1 0 0 1 1.4 0L12 13.2l3.9-3.9a1 1 0 1 1 1.4 1.4l-4.6 4.6a1 1 0 0 1-1.4 0L6.7 10.7a1 1 0 0 1 0-1.4z"/>
+</svg>
+{% endcapture %}
+
+<section class="si-diecut">
+  <div
+    class="si-diecut__wrap si-config"
+    data-diecut-configurator
+    data-proxy-base="{{ section.settings.proxy_base }}"
+    data-provider="{{ provider | escape }}"
+    data-provider-code="{{ provider_code | escape }}"
+    data-ship-to-country="{{ section.settings.ship_to_country | escape }}"
+    data-currency-symbol="{{ section.settings.currency_symbol | escape }}"
+    data-currency-code="EUR"
+    data-cart-add-url="/cart/add.js"
+    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+    data-opconnect-landing-url="{{ section.settings.opconnect_landing_url | escape }}"
+  >
+
+    {% comment %} --- KEEP PROBO + OPCONNECT UI/LOGIC AS-IS --- {% endcomment %}
+    {% if is_probo or is_opconnect %}
+      <div>
+        <h1 class="si-title">{{ product.title }}</h1>
+
+        {% if product.description != blank %}
+          <p class="si-desc">{{ product.description | strip_html | truncate: 240 }}</p>
+        {% endif %}
+
+        <div class="si-meta">
+          <span><strong>{{ product.price | money }}</strong></span>
+        </div>
+
+        {% if is_probo %}
+          <details class="si-step" data-step="options" open>
+            <summary class="si-step__summary">
+              <span class="si-step__title">Configure your product</span>
+              <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+            </summary>
+            <div class="si-step__content">
+              <div data-probo-mount></div>
+              <p class="si-hint">Powered by Probo’s Print Product Component.</p>
+            </div>
+          </details>
+
+          <details class="si-step" data-step="artwork" data-disabled>
+            <summary class="si-step__summary">
+              <span class="si-step__title">Upload artwork <span class="si-optional">(optional)</span></span>
+              <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+            </summary>
+            <div class="si-step__content">
+              <p class="si-hint">Optional — you can upload after checkout.</p>
+
+              <div class="si-artwork-actions">
+                <button type="button" class="si-link" data-action="skip-artwork">Upload later</button>
+              </div>
+
+              <label class="si-file">
+                <strong>Choose file</strong>
+                <input type="file" accept=".pdf,.ai,.eps,.svg,.png,.jpg" data-si-file />
+                <div class="si-filehelp">PDF preferred • AI/EPS/SVG/PNG/JPG accepted</div>
+              </label>
+
+              <div class="si-filelist">Selected: <strong data-si-filename>None</strong></div>
+            </div>
+          </details>
+
+        {% elsif is_opconnect %}
+
+          {% comment %}
+            Size-map JSON lives in Shopify (section setting).
+            JS reads URL ?size=... and finds deepLinkBase + parentToken.
+          {% endcomment %}
+          <script type="application/json" data-opconnect-size-map>
+{{ section.settings.opconnect_size_map }}
+          </script>
+
+          <div class="si-opc-sizebar">
+            <span>Selected size:</span>
+            <strong data-opc-current-size>—</strong>
+            <a class="si-link" data-opc-change-size href="{{ section.settings.opconnect_landing_url }}">Change</a>
+          </div>
+
+          <!-- 1) Quantity FIRST -->
+          <details class="si-step" data-step="qty" open>
+            <summary class="si-step__summary">
+              <span class="si-step__title">Choose quantity</span>
+              <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+            </summary>
+            <div class="si-step__content">
+              <p class="si-hint">Pick quantity first — options can depend on quantity.</p>
+
+              <div class="si-qty" data-si-qtylist>
+                {% for q in qty_list %}
+                  {% assign q_clean = q | strip %}
+                  {% if q_clean != blank %}
+                    <button type="button" class="si-qtyrow" data-si-qty="{{ q_clean }}">
+                      <span class="si-qtyrow__qty">{{ q_clean }}</span>
+                      <span class="si-qtyrow__unit">pcs</span>
+                      <span class="si-qtyrow__total" data-si-qtyprice>—</span>
+                    </button>
+                  {% endif %}
+                {% endfor %}
+
+                <div class="si-customqty">
+                  <input class="si-customqty__input" type="number" min="1" placeholder="Custom quantity" data-si-customqty />
+                  <button type="button" class="si-outline" data-action="confirm-custom-qty">Use</button>
+                </div>
+
+                <p class="si-error" data-si-qty-error hidden></p>
+              </div>
+            </div>
+          </details>
+
+          <!-- 2) Options SECOND -->
+          <details class="si-step" data-step="options" data-disabled>
+            <summary class="si-step__summary">
+              <span class="si-step__title">Configure your product</span>
+              <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+            </summary>
+            <div class="si-step__content">
+              <p class="si-hint">Prices appear once required options are selected.</p>
+              <p class="si-error" data-opc-err hidden></p>
+              <div data-opconnect-mount></div>
+            </div>
+          </details>
+
+          <!-- 3) Artwork OPTIONAL -->
+          <details class="si-step" data-step="artwork" data-disabled>
+            <summary class="si-step__summary">
+              <span class="si-step__title">Upload artwork <span class="si-optional">(optional)</span></span>
+              <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+            </summary>
+            <div class="si-step__content">
+              <p class="si-hint">Optional — you can upload after checkout.</p>
+
+              <div class="si-artwork-actions">
+                <button type="button" class="si-link" data-action="skip-artwork">Upload later</button>
+              </div>
+
+              <label class="si-file">
+                <strong>Choose file</strong>
+                <input type="file" accept=".pdf,.ai,.eps,.svg,.png,.jpg" data-si-file />
+                <div class="si-filehelp">PDF preferred • AI/EPS/SVG/PNG/JPG accepted</div>
+              </label>
+
+              <div class="si-filelist">Selected: <strong data-si-filename>None</strong></div>
+            </div>
+          </details>
+
+        {% endif %}
+
+        <button type="button" class="si-atc" data-action="add-to-cart" disabled>
+          <span data-cta-label>Add to cart</span>
+        </button>
+        <p class="si-error" data-si-error hidden></p>
+
+        {% if section.settings.demo_mode %}
+          <details class="si-tech">
+            <summary class="si-link">Debug payload</summary>
+            <pre class="si-json" data-si-payload></pre>
+          </details>
+        {% endif %}
+      </div>
+
+      <div class="si-diecut__right">
+        <div class="si-media">
+          {% if product.featured_image != blank %}
+            {{ product.featured_image | image_url: width: 900 | image_tag: class: "si-media__img" }}
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'si-media__img' }}
+          {% endif %}
+        </div>
+      </div>
+
+    {% else %}
+      {% comment %} --- StickerIt layout: LEFT big image, RIGHT configurator --- {% endcomment %}
+      <div class="si-diecut__left">
+        <h1 class="si-title">{{ product.title }}</h1>
+
+        {% if product.description != blank %}
+          <p class="si-desc">{{ product.description | strip_html | truncate: 240 }}</p>
+        {% endif %}
+
+        <div class="si-meta">
+          <span><strong>{{ product.price | money }}</strong></span>
+        </div>
+
+        <div class="si-media">
+          {% if product.featured_image != blank %}
+            {{ product.featured_image | image_url: width: 1200 | image_tag: class: "si-media__img" }}
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'si-media__img' }}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="si-diecut__right">
+        <!-- StickerIt flow -->
+        <details class="si-step" data-step="size" open>
+          <summary class="si-step__summary">
+            <span class="si-step__title">Enter your size</span>
+            <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+          </summary>
+          <div class="si-step__content">
+            <p class="si-hint">Unsure what's right? We can adjust during proofing if needed.</p>
+
+            <div class="si-size-grid">
+              <div class="si-field">
+                <span class="si-label">Width</span>
+                <input class="si-input" type="number" min="2" step="0.1" placeholder="" data-si-w />
+                <div class="si-help">Min 2cm, Max 58cm</div>
+              </div>
+
+              <div class="si-field">
+                <span class="si-label">Height</span>
+                <input class="si-input" type="number" min="2" step="0.1" placeholder="" data-si-h />
+                <div class="si-help">Min 2cm, Max 500cm</div>
+              </div>
+
+              <div class="si-field">
+                <span class="si-label">Units</span>
+                <select class="si-select" data-si-unit>
+                  <option value="cm" selected>cm</option>
+                  <option value="mm">mm</option>
+                </select>
+                <div class="si-help si-help--blank">.</div>
+              </div>
+            </div>
+
+            <div class="si-row-end">
+              <button type="button" class="si-confirm" data-action="confirm-size">Confirm</button>
+            </div>
+
+            <p class="si-error" data-si-size-error hidden></p>
+          </div>
+        </details>
+
+        <details class="si-step" data-step="material" data-disabled>
+          <summary class="si-step__summary">
+            <span class="si-step__title">Select a material</span>
+            <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+          </summary>
+          <div class="si-step__content">
+            <p class="si-hint">We'll print your design on this.</p>
+
+            <div class="si-materials" data-si-materials>
+              <button type="button" class="si-material" data-si-select data-step="material" data-value="vinyl-white">
+                <span class="si-material__thumb" data-mat="vinyl-white"></span>
+                <span class="si-material__content">
+                  <span class="si-material__top">
+                    <span class="si-material__title">White vinyl</span>
+                    <span class="si-badge">Best seller</span>
+                  </span>
+                  <span class="si-material__desc">Our most popular, white plastic material</span>
+                </span>
+              </button>
+
+              <button type="button" class="si-material" data-si-select data-step="material" data-value="vinyl-clear">
+                <span class="si-material__thumb" data-mat="vinyl-clear"></span>
+                <span class="si-material__content">
+                  <span class="si-material__top">
+                    <span class="si-material__title">Clear vinyl</span>
+                  </span>
+                  <span class="si-material__desc">Near invisible, highly transparent material</span>
+                </span>
+              </button>
+
+              <button type="button" class="si-material" data-si-select data-step="material" data-value="vinyl-holographic">
+                <span class="si-material__thumb" data-mat="vinyl-holographic"></span>
+                <span class="si-material__content">
+                  <span class="si-material__top">
+                    <span class="si-material__title">Holographic vinyl</span>
+                  </span>
+                  <span class="si-material__desc">Rainbow iridescent effect gives metallic colours</span>
+                </span>
+              </button>
+
+              <button type="button" class="si-material" data-si-select data-step="material" data-value="vinyl-glitter">
+                <span class="si-material__thumb" data-mat="vinyl-glitter"></span>
+                <span class="si-material__content">
+                  <span class="si-material__top">
+                    <span class="si-material__title">Glitter vinyl</span>
+                  </span>
+                  <span class="si-material__desc">Glitter effect creates sparkly colours</span>
+                </span>
+              </button>
+
+              <button type="button" class="si-material" data-si-select data-step="material" data-value="vinyl-mirror-silver">
+                <span class="si-material__thumb" data-mat="vinyl-mirror-silver"></span>
+                <span class="si-material__content">
+                  <span class="si-material__top">
+                    <span class="si-material__title">Mirror silver vinyl</span>
+                  </span>
+                  <span class="si-material__desc">Silver material gives metallic effect to colours</span>
+                </span>
+              </button>
+
+              <button type="button" class="si-material" data-si-select data-step="material" data-value="vinyl-mirror-gold">
+                <span class="si-material__thumb" data-mat="vinyl-mirror-gold"></span>
+                <span class="si-material__content">
+                  <span class="si-material__top">
+                    <span class="si-material__title">Mirror gold vinyl</span>
+                  </span>
+                  <span class="si-material__desc">Gold material makes colours metallic</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="si-step" data-step="shape" data-disabled>
+          <summary class="si-step__summary">
+            <span class="si-step__title">Choose your shape</span>
+            <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+          </summary>
+          <div class="si-step__content">
+            <p class="si-hint">We digitally cut your stickers to any shape.</p>
+
+            <div class="si-tilegrid" data-si-shapes>
+              <button type="button" class="si-tilecard" data-si-select data-step="shape" data-value="custom">
+                <span class="si-tilecard__label">Custom</span>
+                <span class="si-tilecard__icon">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <polygon points="32,12 38,26 53,26 41,35 46,50 32,41 18,50 23,35 11,26 26,26"
+                      fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4" stroke-linejoin="round"/>
+                    <polygon points="32,16 37,27 49,27 39,34 43,46 32,39 21,46 25,34 15,27 27,27"
+                      fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button type="button" class="si-tilecard" data-si-select data-step="shape" data-value="circle">
+                <span class="si-tilecard__label">Circle</span>
+                <span class="si-tilecard__icon">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4"/>
+                    <circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="4"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button type="button" class="si-tilecard" data-si-select data-step="shape" data-value="oval">
+                <span class="si-tilecard__label">Oval</span>
+                <span class="si-tilecard__icon">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <ellipse cx="32" cy="32" rx="22" ry="16" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4"/>
+                    <ellipse cx="32" cy="32" rx="18" ry="13" fill="none" stroke="currentColor" stroke-width="4"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button type="button" class="si-tilecard" data-si-select data-step="shape" data-value="rectangle">
+                <span class="si-tilecard__label">Rectangle</span>
+                <span class="si-tilecard__icon">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="14" y="20" width="36" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4"/>
+                    <rect x="18" y="24" width="28" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button type="button" class="si-tilecard" data-si-select data-step="shape" data-value="rounded">
+                <span class="si-tilecard__label">Rounded</span>
+                <span class="si-tilecard__icon">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="14" y="18" width="36" height="28" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4"/>
+                    <rect x="18" y="22" width="28" height="20" rx="8" fill="none" stroke="currentColor" stroke-width="4"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button type="button" class="si-tilecard" data-si-select data-step="shape" data-value="square">
+                <span class="si-tilecard__label">Square</span>
+                <span class="si-tilecard__icon">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="16" y="16" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="3 4"/>
+                    <rect x="20" y="20" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="4"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="si-step" data-step="format" data-disabled>
+          <summary class="si-step__summary">
+            <span class="si-step__title">Select a format</span>
+            <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+          </summary>
+          <div class="si-step__content">
+            <p class="si-hint">Choose how you want to receive your stickers</p>
+
+            <div class="si-tilegrid si-tilegrid--format" data-si-formats>
+              <button type="button" class="si-tilecard" data-si-select data-step="format" data-value="individual">
+                <span class="si-tilecard__label">Individual</span>
+                <span class="si-tilecard__icon">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <polygon points="32,12 47,22 47,42 32,52 17,42 17,22" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button type="button" class="si-tilecard" data-si-select data-step="format" data-value="sheets">
+                <span class="si-tilecard__label">Sheets</span>
+                <span class="si-tilecard__icon">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="18" y="12" width="28" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <polygon points="32,20 39,25 39,33 32,38 25,33 25,25" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="32,30 39,35 39,43 32,48 25,43 25,35" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </details>
+
+        <details class="si-step" data-step="qty" data-disabled>
+          <summary class="si-step__summary">
+            <span class="si-step__title">Pick a quantity</span>
+            <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+          </summary>
+          <div class="si-step__content">
+            <p class="si-hint">Or enter a custom quantity. Prices include tax.</p>
+
+            <div class="si-qty" data-si-qtylist>
+              {% for q in qty_list %}
+                {% assign q_clean = q | strip %}
+                {% if q_clean != blank %}
+                  <button type="button" class="si-qtyrow" data-si-qty="{{ q_clean }}">
+                    <span class="si-qtyrow__qty">{{ q_clean }}</span>
+                    <span class="si-qtyrow__each" data-si-qtyunit>—/unit</span>
+                    <span class="si-qtyrow__total" data-si-qtyprice>—</span>
+                  </button>
+                {% endif %}
+              {% endfor %}
+
+              <div class="si-customqty">
+                <input class="si-customqty__input" type="number" min="1" placeholder="Custom quantity" data-si-customqty />
+                <button type="button" class="si-outline" data-action="confirm-custom-qty">Use</button>
+              </div>
+
+              <p class="si-error" data-si-qty-error hidden></p>
+            </div>
+          </div>
+        </details>
+
+        <details class="si-step" data-step="artwork" data-disabled>
+          <summary class="si-step__summary">
+            <span class="si-step__title">Upload artwork <span class="si-optional">(optional)</span></span>
+            <span class="si-step__icons">{{ si_icon_check }}{{ si_icon_chev }}</span>
+          </summary>
+          <div class="si-step__content">
+            <p class="si-hint">Optional — you can upload after checkout.</p>
+
+            <div class="si-artwork-actions">
+              <button type="button" class="si-link" data-action="skip-artwork">Upload later</button>
+            </div>
+
+            <label class="si-file">
+              <strong>Choose file</strong>
+              <input type="file" accept=".pdf,.ai,.eps,.svg,.png,.jpg" data-si-file />
+              <div class="si-filehelp">PDF preferred • AI/EPS/SVG/PNG/JPG accepted</div>
+            </label>
+
+            <div class="si-filelist">Selected: <strong data-si-filename>None</strong></div>
+          </div>
+        </details>
+
+        <button type="button" class="si-atc" data-action="add-to-cart" disabled>
+          <span data-cta-label>Add to cart</span>
+        </button>
+        <p class="si-error" data-si-error hidden></p>
+
+        {% if section.settings.demo_mode %}
+          <details class="si-tech">
+            <summary class="si-link">Debug payload</summary>
+            <pre class="si-json" data-si-payload></pre>
+          </details>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product (Multi Provider)",
+  "settings": [
+    { "type": "text", "id": "proxy_base", "label": "Worker Proxy Base URL", "default": "https://si-api-proxy.diggato-works.workers.dev" },
+    {
+      "type": "select",
+      "id": "provider",
+      "label": "Default Provider",
+      "default": "stickerit",
+      "options": [
+        { "value": "stickerit", "label": "StickerIt" },
+        { "value": "probo", "label": "Probo" },
+        { "value": "opconnect", "label": "OnlinePrinters op.connect" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "provider_code",
+      "label": "Provider code (StickerIt/Probo)."
+    },
+    { "type": "text", "id": "probo_article_code", "label": "Probo fallback articleCode (if metafield missing)"},
+    { "type": "text", "id": "ship_to_country", "label": "Ship to country (ISO2 for UI; op.connect needs ISO3 in pricing)", "default": "NL" },
+    { "type": "text", "id": "currency_symbol", "label": "Currency symbol", "default": "€" },
+    { "type": "checkbox", "id": "demo_mode", "label": "Show debug payload", "default": false },
+    {
+      "type": "text",
+      "id": "quantities",
+      "label": "Quantities (comma separated)",
+      "default": "50,100,500,1000"
+    },
+    {
+      "type": "text",
+      "id": "opconnect_landing_url",
+      "label": "Landing page URL (size selector)",
+      "default": "/pages/neon-stickers"
+    },
+    {
+      "type": "textarea",
+      "id": "opconnect_size_map",
+      "label": "op.connect size map JSON.",
+      "default": "{\"landingUrl\":\"/pages/neon-stickers\",\"parentToken\":\"NEO\",\"delimiter\":\"...\",\"defaultSize\":\"PANA610\",\"sizes\":{\"PANA610\":{\"label\":\"A6\",\"dimensions\":\"10.5 × 14.8 cm\",\"deepLinkBase\":\"https://www.onlineprinters.nl/p/neon-stickers-a6\"},\"PANA710\":{\"label\":\"A7\",\"dimensions\":\"7.4 × 10.5 cm\",\"deepLinkBase\":\"https://www.onlineprinters.nl/p/neon-stickers-a7\"}}}"
+    }
+  ]
+}
+{% endschema %}

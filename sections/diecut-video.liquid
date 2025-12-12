@@ -1,0 +1,33 @@
+{{ 'diecut-marketing.css' | asset_url | stylesheet_tag }}
+
+<section class="si-section si-video" style="--si-bg-video: {{ section.settings.bg }};">
+  <div class="si-container">
+    {% if section.settings.heading != blank %}
+      <h2 class="si-h2">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="si-lede">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="si-video__frame">
+      {% assign video_name = section.settings.video_name | default: 'diecut_video.mp4' %}
+      <video controls preload="metadata" playsinline>
+        <source src="{{ video_name | asset_url }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Diecut video",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Learn about die cut stickers & how to order" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "In three simple steps" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#f0fdf6" },
+    { "type": "text", "id": "video_name", "label": "Video file name", "default": "diecut_video.mp4" }
+  ],
+  "presets": [ { "name": "Diecut video" } ]
+}
+{% endschema %}

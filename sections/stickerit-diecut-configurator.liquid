@@ -1,0 +1,371 @@
+{{ 'stickerit-diecut-configurator.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'stickerit-diecut-configurator.js' | asset_url }}" defer></script>
+
+{%- if product == blank -%}
+  <div class="si page-width">
+    <p>This section must be used on a product template.</p>
+  </div>
+{%- else -%}
+  {%- assign v = product.selected_or_first_available_variant -%}
+
+  <section
+    class="si"
+    data-si-configurator
+    data-api-endpoint="{{ section.settings.api_endpoint | escape }}"
+    data-auth-header="{{ section.settings.auth_header | escape }}"
+    data-product-sku="{{ section.settings.product_sku | escape }}"
+    data-currency-code="{{ section.settings.currency_code | escape }}"
+    data-ship-to="{{ section.settings.ship_to_country_code | escape }}"
+    data-language-code="{{ section.settings.language_code | escape }}"
+    data-material-white="{{ section.settings.material_sku_white | escape }}"
+    data-material-clear="{{ section.settings.material_sku_clear | escape }}"
+    data-material-holo="{{ section.settings.material_sku_holo | escape }}"
+    data-material-glitter="{{ section.settings.material_sku_glitter | escape }}"
+    data-material-mirror-silver="{{ section.settings.material_sku_mirror_silver | escape }}"
+    data-material-mirror-gold="{{ section.settings.material_sku_mirror_gold | escape }}"
+  >
+    <div class="si__inner page-width">
+      <div class="si__header">
+        <h2 class="si__title">{{ section.settings.heading | escape }}</h2>
+        <p class="si__subtitle">{{ section.settings.subheading | escape }}</p>
+      </div>
+
+      <form class="si__form" method="post" action="/cart/add" enctype="multipart/form-data" novalidate data-si-form>
+        <input type="hidden" name="id" value="{{ v.id }}">
+        <input type="hidden" name="quantity" value="1">
+
+        <!-- Line item properties (stored on the order) -->
+        <input type="hidden" name="properties[StickerIt Product SKU]" value="{{ section.settings.product_sku | escape }}" data-si-prop="productSku">
+        <input type="hidden" name="properties[Width]" value="" data-si-prop="width">
+        <input type="hidden" name="properties[Height]" value="" data-si-prop="height">
+        <input type="hidden" name="properties[Units]" value="cm" data-si-prop="units">
+
+        <input type="hidden" name="properties[Material]" value="" data-si-prop="materialName">
+        <input type="hidden" name="properties[Material SKU]" value="" data-si-prop="materialSku">
+
+        <input type="hidden" name="properties[Shape]" value="" data-si-prop="shape">
+        <input type="hidden" name="properties[Format]" value="" data-si-prop="format">
+
+        <input type="hidden" name="properties[Sticker Quantity]" value="" data-si-prop="stickerQty">
+        <input type="hidden" name="properties[Quote total (inc tax)]" value="" data-si-prop="quoteIncTax">
+        <input type="hidden" name="properties[Quote total (ex tax)]" value="" data-si-prop="quoteExTax">
+        <input type="hidden" name="properties[Currency]" value="{{ section.settings.currency_code | escape }}" data-si-prop="currency">
+
+        <input type="hidden" name="properties[Artwork option]" value="" data-si-prop="artworkOption">
+
+        <!-- STEP 1: SIZE -->
+        <div class="si-step" data-si-step="size" data-open="true">
+          <button class="si-step__head" type="button" data-si-step-toggle aria-expanded="true">
+            <span class="si-step__tick" aria-hidden="true"></span>
+            <span class="si-step__title">Enter your size</span>
+            <span class="si-step__meta" data-si-step-meta></span>
+            <span class="si-step__chev" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="si-step__body">
+            <p class="si-muted">Unsure what's right? We can adjust during proofing if needed.</p>
+
+            <div class="si-size">
+              <div class="si-field">
+                <label class="si-label" for="si-width">Width</label>
+                <div class="si-help" data-si-width-help>Min 2cm, Max 70cm</div>
+                <input id="si-width" class="si-input" inputmode="decimal" autocomplete="off" placeholder="e.g. 3" data-si-width>
+              </div>
+
+              <div class="si-field">
+                <label class="si-label" for="si-height">Height</label>
+                <div class="si-help" data-si-height-help>Min 2cm, Max 500cm</div>
+                <input id="si-height" class="si-input" inputmode="decimal" autocomplete="off" placeholder="e.g. 3" data-si-height>
+              </div>
+
+              <div class="si-field">
+                <label class="si-label" for="si-units">Units</label>
+                <select id="si-units" class="si-select" data-si-units>
+                  <option value="cm" selected>cm</option>
+                  <option value="in">in</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="si-btn" type="button" data-si-confirm-size>Confirm</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: MATERIAL -->
+        <div class="si-step" data-si-step="material" data-disabled="true" data-open="false">
+          <button class="si-step__head" type="button" data-si-step-toggle aria-expanded="false">
+            <span class="si-step__tick" aria-hidden="true"></span>
+            <span class="si-step__title">Select a material</span>
+            <span class="si-step__meta" data-si-step-meta></span>
+            <span class="si-step__chev" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="si-step__body">
+            <p class="si-muted">We'll print your design on this.</p>
+
+            <div class="si-grid">
+              <button type="button" class="si-option" data-si-choice="material" data-name="White vinyl" data-sku-key="white">
+                <div class="si-option__top">
+                  <span class="si-chip">Best seller</span>
+                </div>
+                <div class="si-option__title">White vinyl</div>
+                <div class="si-option__desc">Our most popular, white plastic material</div>
+              </button>
+
+              <button type="button" class="si-option" data-si-choice="material" data-name="Clear vinyl" data-sku-key="clear">
+                <div class="si-option__title">Clear vinyl</div>
+                <div class="si-option__desc">Near invisible, highly transparent material</div>
+              </button>
+
+              <button type="button" class="si-option" data-si-choice="material" data-name="Holographic vinyl" data-sku-key="holo">
+                <div class="si-option__title">Holographic vinyl</div>
+                <div class="si-option__desc">Rainbow iridescent effect gives metallic colours</div>
+              </button>
+
+              <button type="button" class="si-option" data-si-choice="material" data-name="Glitter vinyl" data-sku-key="glitter">
+                <div class="si-option__title">Glitter vinyl</div>
+                <div class="si-option__desc">Glitter effect creates sparkly colours</div>
+              </button>
+
+              <button type="button" class="si-option" data-si-choice="material" data-name="Mirror silver vinyl" data-sku-key="mirror-silver">
+                <div class="si-option__title">Mirror silver vinyl</div>
+                <div class="si-option__desc">Silver material gives metallic effect to colours</div>
+              </button>
+
+              <button type="button" class="si-option" data-si-choice="material" data-name="Mirror gold vinyl" data-sku-key="mirror-gold">
+                <div class="si-option__title">Mirror gold vinyl</div>
+                <div class="si-option__desc">Gold material makes colours metallic</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: SHAPE -->
+        <div class="si-step" data-si-step="shape" data-disabled="true" data-open="false">
+          <button class="si-step__head" type="button" data-si-step-toggle aria-expanded="false">
+            <span class="si-step__tick" aria-hidden="true"></span>
+            <span class="si-step__title">Choose your shape</span>
+            <span class="si-step__meta" data-si-step-meta></span>
+            <span class="si-step__chev" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="si-step__body">
+            <p class="si-muted">We digitally cut your stickers to any shape.</p>
+
+            <div class="si-grid si-grid--tight">
+              <button type="button" class="si-option si-option--simple" data-si-choice="shape" data-value="Custom">Custom</button>
+              <button type="button" class="si-option si-option--simple" data-si-choice="shape" data-value="Circle">Circle</button>
+              <button type="button" class="si-option si-option--simple" data-si-choice="shape" data-value="Oval">Oval</button>
+              <button type="button" class="si-option si-option--simple" data-si-choice="shape" data-value="Rectangle">Rectangle</button>
+              <button type="button" class="si-option si-option--simple" data-si-choice="shape" data-value="Rounded">Rounded</button>
+              <button type="button" class="si-option si-option--simple" data-si-choice="shape" data-value="Square">Square</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: FORMAT -->
+        <div class="si-step" data-si-step="format" data-disabled="true" data-open="false">
+          <button class="si-step__head" type="button" data-si-step-toggle aria-expanded="false">
+            <span class="si-step__tick" aria-hidden="true"></span>
+            <span class="si-step__title">Select a format</span>
+            <span class="si-step__meta" data-si-step-meta></span>
+            <span class="si-step__chev" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="si-step__body">
+            <p class="si-muted">Choose how you want to receive your stickers</p>
+
+            <div class="si-grid si-grid--tight">
+              <button type="button" class="si-option si-option--simple" data-si-choice="format" data-value="Individual">Individual</button>
+              <button type="button" class="si-option si-option--simple" data-si-choice="format" data-value="Sheets">Sheets</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 5: QUANTITY -->
+        <div class="si-step" data-si-step="quantity" data-disabled="true" data-open="false">
+          <button class="si-step__head" type="button" data-si-step-toggle aria-expanded="false">
+            <span class="si-step__tick" aria-hidden="true"></span>
+            <span class="si-step__title">Pick a quantity</span>
+            <span class="si-step__meta" data-si-step-meta></span>
+            <span class="si-step__chev" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="si-step__body">
+            <p class="si-muted">Or enter a custom quantity. Prices include tax.</p>
+
+            <div class="si-qtygrid" data-si-qty-grid>
+              {% assign qtys = "50,100,500,1000,5000,10000" | split: "," %}
+              {% for q in qtys %}
+                <button type="button" class="si-qty" data-si-qty-choice="{{ q }}">
+                  <div class="si-qty__q">{{ q }}</div>
+                  <div class="si-qty__unit"><span data-si-qty-unit="{{ q }}">£0.00</span><span class="si-qty__unitlabel">/unit</span></div>
+                  <div class="si-qty__total"><span data-si-qty-total="{{ q }}">£0.00</span></div>
+                </button>
+              {% endfor %}
+            </div>
+
+            <div class="si-customqty">
+              <div class="si-field">
+                <label class="si-label" for="si-custom-qty">Enter custom quantity</label>
+                <input id="si-custom-qty" class="si-input" inputmode="numeric" autocomplete="off" placeholder="e.g. 125" data-si-custom-qty>
+              </div>
+
+              <button class="si-btn" type="button" data-si-confirm-custom-qty>Confirm</button>
+
+              <div class="si-customqty__price" aria-live="polite">
+                <div class="si-customqty__row"><span>Per unit</span><strong data-si-custom-unit>£0.00</strong></div>
+                <div class="si-customqty__row"><span>Total</span><strong data-si-custom-total>£0.00</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 6: ARTWORK -->
+        <div class="si-step" data-si-step="artwork" data-disabled="true" data-open="false">
+          <button class="si-step__head" type="button" data-si-step-toggle aria-expanded="false">
+            <span class="si-step__tick" aria-hidden="true"></span>
+            <span class="si-step__title">Artwork options</span>
+            <span class="si-step__meta" data-si-step-meta></span>
+            <span class="si-step__chev" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="si-step__body">
+            <p class="si-muted">Upload your artwork, or skip and send later.</p>
+
+            <div class="si-grid si-grid--tight">
+              <button type="button" class="si-option si-option--simple" data-si-choice="artwork" data-value="Upload artwork">Upload artwork</button>
+              <button type="button" class="si-option si-option--simple" data-si-choice="artwork" data-value="Skip &amp; send later">Skip &amp; send later</button>
+            </div>
+
+            <div class="si-upload" data-si-upload hidden>
+              <label class="si-upload__btn">
+                <span>Select file</span>
+                <input class="si-upload__input" type="file" name="properties[Artwork file]" accept=".pdf,.ai,.eps,.svg,.png,.jpg,.jpeg" data-si-file>
+              </label>
+              <div class="si-upload__hint">Click above to upload files (max. 5)</div>
+              <div class="si-upload__file" data-si-file-name></div>
+            </div>
+
+            <div class="si-skip" data-si-skip hidden>
+              You've chosen to skip uploading artwork now. We'll email you a reminder to send us your artwork.
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="si-cta-wrap">
+          <div class="si-error" role="alert" hidden data-si-error></div>
+
+          <button class="si-cta" type="submit" disabled data-si-cta>
+            Add to cart - <span data-si-cta-price>£0.00</span>
+          </button>
+
+          <p class="si-muted si-cta-note">We'll send a proof before printing. Shipping calculated during checkout.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Die-cut configurator",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pricing calculator"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "StickerIt-style product configurator (demo)"
+    },
+    {
+      "type": "text",
+      "id": "product_sku",
+      "label": "StickerIt product SKU",
+      "default": "STICKER-CUSTOM-DIE"
+    },
+    {
+      "type": "text",
+      "id": "api_endpoint",
+      "label": "Quote endpoint",
+      "default": "https://customer-api.staging.stickerit.co/v1/quote"
+    },
+    {
+      "type": "text",
+      "id": "auth_header",
+      "label": "Authorization header (Basic ...)",
+      "default": "Basic c3RpY2tlci5mYWJyaWVrLnN0YWdpbmc6YzdmMzI4YjAtNDBmZC00Y2RhLTllNjQtOGEwMmE3OTFlN2Zk"
+    },
+    {
+      "type": "text",
+      "id": "currency_code",
+      "label": "Currency code",
+      "default": "GBP"
+    },
+    {
+      "type": "text",
+      "id": "ship_to_country_code",
+      "label": "Ship-to country",
+      "default": "NL"
+    },
+    {
+      "type": "text",
+      "id": "language_code",
+      "label": "Language code",
+      "default": "en-GB"
+    },
+    {
+      "type": "header",
+      "content": "Material SKUs (match StickerIt API)"
+    },
+    {
+      "type": "text",
+      "id": "material_sku_white",
+      "label": "White vinyl SKU",
+      "default": "STICKER-VINYL-WHI"
+    },
+    {
+      "type": "text",
+      "id": "material_sku_clear",
+      "label": "Clear vinyl SKU",
+      "default": "STICKER-VINYL-CLR"
+    },
+    {
+      "type": "text",
+      "id": "material_sku_holo",
+      "label": "Holographic vinyl SKU",
+      "default": "STICKER-VINYL-HOL"
+    },
+    {
+      "type": "text",
+      "id": "material_sku_glitter",
+      "label": "Glitter vinyl SKU",
+      "default": "STICKER-VINYL-GLI"
+    },
+    {
+      "type": "text",
+      "id": "material_sku_mirror_silver",
+      "label": "Mirror silver vinyl SKU",
+      "default": "STICKER-VINYL-SIL"
+    },
+    {
+      "type": "text",
+      "id": "material_sku_mirror_gold",
+      "label": "Mirror gold vinyl SKU",
+      "default": "STICKER-VINYL-GOL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Die-cut configurator"
+    }
+  ]
+}
+{% endschema %}

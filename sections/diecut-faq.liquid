@@ -1,0 +1,133 @@
+{{ 'diecut-marketing.css' | asset_url | stylesheet_tag }}
+
+<section class="si-section si-faq" style="--si-bg: {{ section.settings.bg }};">
+  <div class="si-container">
+    <div class="si-faq__grid">
+      <!-- Left: FAQ / accordions -->
+      <div>
+        <h2 class="si-h2">{{ section.settings.heading }}</h2>
+
+        <div class="si-accs">
+          {% for block in section.blocks %}
+            {% if block.type == 'item' %}
+              <details class="si-acc" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary>
+                  <span>{{ block.settings.title }}</span>
+                  <svg class="si-acc__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6" stroke="rgba(11,11,43,0.75)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </summary>
+
+                <div class="si-acc__content">
+                  {{ block.settings.content }}
+                </div>
+              </details>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Right: artwork + callouts -->
+      <div>
+        {% if section.settings.image != blank %}
+          <div class="si-faq__art">
+            {{ section.settings.image | image_url: width: 900 | image_tag: class: 'si-faq__img', loading: 'lazy' }}
+
+            {% if section.settings.callout_1 != blank %}
+              <div class="si-callout si-callout--1">{{ section.settings.callout_1 }}</div>
+            {% endif %}
+            {% if section.settings.callout_2 != blank %}
+              <div class="si-callout si-callout--2">{{ section.settings.callout_2 }}</div>
+            {% endif %}
+            {% if section.settings.callout_3 != blank %}
+              <div class="si-callout si-callout--3">{{ section.settings.callout_3 }}</div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Diecut FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What are die cut stickers?"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#d9fff0"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Right image",
+      "info": "Upload the die cut hands artwork with arrows/callouts."
+    },
+    {
+      "type": "text",
+      "id": "callout_1",
+      "label": "Callout 1",
+      "default": "Custom cut to any shape"
+    },
+    {
+      "type": "text",
+      "id": "callout_2",
+      "label": "Callout 2",
+      "default": "Waterproof"
+    },
+    {
+      "type": "text",
+      "id": "callout_3",
+      "label": "Callout 3",
+      "default": "Choose from a range of materials"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Accordion item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Durable and perfect for outdoor use"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content",
+          "default": "<p>Add your description here.</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Diecut FAQ",
+      "category": "Custom",
+      "blocks": [
+        { "type": "item" },
+        { "type": "item" },
+        { "type": "item" },
+        { "type": "item" },
+        { "type": "item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

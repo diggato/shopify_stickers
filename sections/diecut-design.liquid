@@ -1,0 +1,47 @@
+{{ 'diecut-marketing.css' | asset_url | stylesheet_tag }}
+
+<section class="si-section si-design" style="--si-bg-design: {{ section.settings.bg }};">
+  <div class="si-container">
+    <div class="si-design__grid">
+      <div class="si-design__content">
+        {% if section.settings.heading_1 != blank %}
+          <h2 class="si-h2">{{ section.settings.heading_1 }}</h2>
+        {% endif %}
+        {% if section.settings.text_1 != blank %}
+          <p>{{ section.settings.text_1 }}</p>
+        {% endif %}
+
+        {% if section.settings.heading_2 != blank %}
+          <h3 class="si-h2" style="font-size: clamp(24px,3vw,36px); margin-top: 40px;">{{ section.settings.heading_2 }}</h3>
+        {% endif %}
+        {% if section.settings.text_2 != blank %}
+          <p>{{ section.settings.text_2 }}</p>
+        {% endif %}
+
+        {% if section.settings.heading_3 != blank %}
+          <h3 class="si-h2" style="font-size: clamp(24px,3vw,36px); margin-top: 40px;">{{ section.settings.heading_3 }}</h3>
+        {% endif %}
+        {% if section.settings.text_3 != blank %}
+          <p>{{ section.settings.text_3 }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Diecut design",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Background", "default": "#d9fff0" },
+    { "type": "text", "id": "heading_1", "label": "First heading", "default": "Make your design awesome with die cut stickers" },
+    { "type": "textarea", "id": "text_1", "label": "First paragraph", "default": "There's nothing standard about your artwork, so why settle for standard stickers? Die cut stickers give you the freedom to show off your design exactly as it is, no blank edges, just a clean cut that follows every curve." },
+    { "type": "text", "id": "heading_2", "label": "Second heading", "default": "What are die cut stickers?" },
+    { "type": "textarea", "id": "text_2", "label": "Second paragraph", "default": "Die cut stickers are individually cut stickers where both the vinyl and the backing are trimmed to the exact shape of your artwork. Each sticker arrives as its own piece, ready to hand out, apply to packaging, or sell." },
+    { "type": "text", "id": "heading_3", "label": "Third heading", "default": "Materials for every style and use" },
+    { "type": "textarea", "id": "text_3", "label": "Third paragraph", "default": "\"Die cut\" describes the shape, not the material, so you can choose the look that fits your design or your packaging best. Glossy vinyl, holographic, clear, or specialty finishes – the choice is yours." },
+    { "type": "text", "id": "image_name", "label": "Image file name", "default": "ad22ac78-0544-4442-9bab-4fefa46b09f9.png" }
+  ],
+  "presets": [ { "name": "Diecut design", "category": "Custom" } ]
+}
+{% endschema %}

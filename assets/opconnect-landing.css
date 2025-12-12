@@ -1,0 +1,292 @@
+
+
+/* =============================
+   Hero banner styles
+
+*/
+
+.opc-landing__hero {
+  width: 100%;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.opc-landing__hero-bg {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* The image fills the width and keeps a fixed aspect ratio. If no image
+   is supplied, the merchant can set a background colour via inline styles.
+*/
+.opc-landing__hero-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+}
+
+/* Overlay container for hero text â€“ centered both vertically and
+   horizontally. Adjust font properties here to change size or weight. */
+.opc-landing__hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #111;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 16px;
+  line-height: 1.2;
+}
+
+/* =============================
+   Group navigation styles
+   -----------------------
+   Immediately below the hero, a row of pillâ€‘shaped buttons provides
+   navigation to each group on the page. These links are styled to
+   resemble the example buttons on the reference site. They collapse
+   gracefully on small screens and maintain consistent spacing.
+*/
+
+.opc-landing__group-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+  padding-left: 4px;
+}
+
+.opc-landing__group-nav-link {
+  display: inline-block;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.opc-landing__group-nav-link:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* =============================
+   Existing customisations (from OPConnect Neon landing)
+   ---------------------------------------------------
+   The styles below are copied from the original `opconnect-landing.css`
+   provided by the merchant. They have been left intact to preserve
+   compatibility with Probo and StickerIt API integrations. Only minor
+   changes â€“ such as spacing adjustments â€“ have been introduced where
+   necessary to integrate the new hero and group nav components.
+*/
+
+.opc-landing {
+  padding: 28px 0;
+}
+.opc-landing__wrap {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+@media (max-width: 900px) {
+  .opc-landing__wrap { grid-template-columns: 1fr; }
+}
+
+.opc-landing__nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.opc-landing__nav a {
+  color: rgba(0,0,0,0.82);
+  text-decoration: none;
+  font-size: 14px;
+}
+.opc-landing__nav a:hover { text-decoration: underline; }
+
+.opc-landing__group {
+  margin: 6px 0 12px;
+  font-weight: 900;
+  letter-spacing: .06em;
+  font-size: 13px;
+  color: rgba(0,0,0,0.65);
+}
+.opc-landing__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+@media (max-width: 1100px) { .opc-landing__grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 700px) { .opc-landing__grid { grid-template-columns: repeat(2, 1fr); } }
+
+.opc-tile {
+  border: 1px solid rgba(0,0,0,0.18);
+  border-radius: 12px;
+  background: #fff;
+  padding: 14px;
+  text-decoration: none;
+  color: #111;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.opc-tile:hover {
+  border-color: rgba(0,0,0,0.35);
+}
+.opc-tile__img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: rgba(0,0,0,0.04);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.opc-tile__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.opc-tile__label {
+  font-weight: 900;
+  font-size: 14px;
+}
+.opc-tile__dims {
+  font-size: 12px;
+  color: rgba(0,0,0,0.62);
+}
+
+/*
+   =========================================================
+   OPCONNECT NEON LANDING â€” FULL WIDTH (DEMO: NO SIDEBAR)
+   =========================================================
+
+   These overrides force a single column layout for demonstration
+   purposes. They hide the sidebar and extend the grid to the full
+   container width. Do not remove or alter these without testing
+   thoroughly, as other sections or integrations may rely on them.
+*/
+
+/* 1) If section uses a 2â€‘col layout, force it to 1â€‘col for the demo */
+.opc-landing__layout {
+  display: grid;
+  grid-template-columns: 1fr !important; /* kill sidebar column */
+  gap: 0 !important;
+  width: 100%;
+}
+
+/* Hide sidebar completely */
+.opc-landing__sidebar {
+  display: none !important;
+}
+
+.opc-landing__main,
+.opc-landing__content,
+.opc-landing__inner {
+  width: 100%;
+  max-width: none !important;
+}
+
+/* 2) Make group headings span the full row and feel bigger */
+.opc-landing__group {
+  width: 100%;
+  margin: 34px 0 18px;
+  padding: 12px 0;              /* makes it â€œtallerâ€ */
+  font-size: 18px;              /* bigger text */
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  /* â€œOnlineprinters-likeâ€ heading with line filling the rest of the width */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.opc-landing__group::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.14);
+}
+
+/* 3) Make the tiles grid expand across the available width */
+.opc-landing__grid {
+  width: 100%;
+  max-width: none;
+  display: grid;
+
+  /* Responsive columns that actually fill the row */
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
+
+  /* Important: donâ€™t let the grid â€œshrink-to-fitâ€ or center itself */
+  justify-items: stretch;
+  align-items: stretch;
+}
+
+/* 4) Make each tile naturally stretch + look consistent */
+.opc-tile {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+
+  border: 1px solid rgba(0,0,0,0.14);
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+}
+
+.opc-tile__img {
+  width: 100%;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.03);
+  display: grid;
+  place-items: center;
+
+  /* keeps all tiles visually uniform like OP */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.opc-tile__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.opc-tile__label {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.opc-tile__dims {
+  font-size: 13px;
+  color: rgba(0,0,0,0.65);
+}
+
+.opc-landing__wrap {
+  grid-template-columns: 1fr !important;   /* removes reserved left column */
+  max-width: none !important;             /* lets it stretch wider than 1200 */
+  width: 100% !important;
+}
+
+/* hide the sidebar nav block */
+.opc-landing__nav {
+  display: none !important;
+}

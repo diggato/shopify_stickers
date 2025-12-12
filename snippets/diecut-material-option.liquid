@@ -1,0 +1,26 @@
+{% comment %}
+  Params:
+  - key, title, desc, tag (optional), img (image)
+{% endcomment %}
+
+<button
+  type="button"
+  class="si-mat"
+  data-si-select
+  data-step-target="material"
+  data-value="{{ key }}"
+>
+  <span class="si-mat__thumb" data-mat="{{ key }}">
+    {% if img != blank %}
+      {{ img | image_url: width: 96 | image_tag: loading: 'lazy' }}
+    {% endif %}
+  </span>
+
+  <span>
+    <span class="si-mat__titleline">
+      <span class="si-mat__title">{{ title }}</span>
+      {% if tag != blank %}<span class="si-tag">{{ tag }}</span>{% endif %}
+    </span>
+    <span class="si-mat__desc">{{ desc }}</span>
+  </span>
+</button>
